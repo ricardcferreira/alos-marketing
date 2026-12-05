@@ -1,0 +1,14 @@
+[
+  {
+    "question": "Quem pode entrar na comunidade?",
+    "answer": "A comunidade é dedicada a nutricionistas clínicos (membros da Ordem dos Nutricionistas)."
+  },
+  {
+    "question": "Preciso de ter conta ativa na plataforma Alos Health para participar?",
+    "answer": "Não é obrigatório. Pode juntar-se à comunidade para acompanhar o projeto, assistir às sessões e trocar ideias com colegas, e pedir acesso ao piloto quando quiser experimentar a plataforma."
+  },
+  {
+    "question": "Onde posso reportar um erro técnico ou sugerir uma nova funcionalidade?",
+    "answer": "Pode partilhar diretamente no canal #04-feedback-e-pedidos do Slack. Todas as sugestões entram diretamente na nossa lista de desenvolvimento."
+  }
+]

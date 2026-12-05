@@ -1,0 +1,379 @@
+/* app/blog/article.css
+ *
+ * Styles for article bodies rendered from Markdown (.alos-article), and for
+ * the content blocks documented in content/blog/README.md. Plain CSS rather
+ * than Tailwind classes, because Tailwind does not scan the Markdown files.
+ * Colours come from the tokens in app/globals.css.
+ */
+
+.alos-article {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Vertical rhythm: every block after the first gets space above it. */
+.alos-article > * + * {
+  margin-top: 1.25rem;
+}
+
+.alos-article p,
+.alos-article li {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.alos-article strong {
+  font-weight: 600;
+}
+
+.alos-article a {
+  color: var(--alos-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.alos-article h2 {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--primary-dark);
+  scroll-margin-top: 2rem;
+}
+
+.alos-article > h2 {
+  margin-top: 3.5rem;
+}
+
+.alos-article h2 em,
+.alos-article h3 em {
+  font-style: italic;
+}
+
+.alos-article h3 {
+  font-family: var(--font-serif), serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 2rem;
+}
+
+.alos-article > h3 {
+  margin-top: 2.5rem;
+}
+
+.alos-article ul:not([class]) {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.alos-article ol:not([class]) {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.alos-article ul:not([class]) > li + li,
+.alos-article ol:not([class]) > li + li {
+  margin-top: 0.5rem;
+}
+
+.alos-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.alos-article figcaption,
+.alos-article .source-note {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgb(33 45 55 / 0.7);
+}
+
+.alos-article .source-note-link {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--alos-brown);
+}
+
+/* ---- Section tag: numbered pill that starts a section and feeds the Índice */
+
+.alos-article .section-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--alos-green-light);
+  color: var(--alos-green);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  scroll-margin-top: 2rem;
+}
+
+.alos-article > .section-tag {
+  margin-top: 4.5rem;
+}
+
+.alos-article > .section-tag:first-child {
+  margin-top: 0;
+}
+
+.alos-article > .section-tag + h2 {
+  margin-top: 1rem;
+}
+
+/* A section that appears in the Índice but shows no pill (e.g. the FAQ,
+   which has its own large heading). It stays in the flow as a zero-height
+   anchor, so the Índice link still scrolls to it. */
+.alos-article > .section-tag.section-tag--hidden {
+  display: block;
+  height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  margin-top: 4.5rem;
+}
+
+.alos-article > .section-tag--hidden + h2 {
+  margin-top: 0;
+}
+
+/* ---- Stat cards */
+
+.alos-article .stat-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.alos-article .stat {
+  border-radius: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(135deg, var(--alos-green-light), #F9F6F3);
+}
+
+.alos-article .stat--blue {
+  background: linear-gradient(135deg, var(--alos-blue-light), #F9F6F3);
+}
+
+.alos-article .stat strong {
+  display: block;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.alos-article .stat span {
+  display: block;
+  margin-top: 0.75rem;
+  max-width: 22rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---- Stat row: figures side by side, brown numbers, divider on the left
+ *      <div class="stat-row"><div class="stat-inline"><strong>84%</strong><span>â€¦</span></div>â€¦</div>
+ */
+
+.alos-article .stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem 3rem;
+  margin-top: 3rem;
+}
+
+.alos-article .stat-inline {
+  border-left: 1px solid rgb(33 45 55 / 0.45);
+  padding-left: 1.75rem;
+}
+
+.alos-article .stat-inline strong {
+  display: block;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 2.4rem + 2.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--alos-brown);
+}
+
+.alos-article .stat-inline span {
+  display: block;
+  margin-top: 1.25rem;
+  max-width: 15rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---- Video */
+
+.alos-article .video iframe,
+.alos-article .video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--cream);
+}
+
+/* ---- Numbered steps */
+
+.alos-article .steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+/* Each step sits between thin dividers, as in the mockup. */
+.alos-article .steps > li {
+  counter-increment: step;
+  border-top: 1.5px solid var(--border);
+  padding: 1rem 0;
+}
+
+.alos-article .steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.alos-article .steps > li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--alos-blue-light);
+  color: var(--alos-blue);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.alos-article .steps > li > h3 {
+  margin-top: 1.25rem;
+}
+
+.alos-article .steps h3,
+.alos-article .features h3 {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.alos-article .steps p,
+.alos-article .features p {
+  margin-top: 0.5rem;
+}
+
+/* ---- Icon features */
+
+.alos-article .features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.alos-article .features img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0;
+}
+
+/* ---- Call to action */
+
+.alos-article a.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--alos-green);
+  border-radius: 12px;
+  background: var(--alos-green-light);
+  color: var(--alos-green);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.alos-article a.cta:hover {
+  background: var(--alos-green);
+  color: var(--cream-light);
+}
+
+.alos-article * + p:has(> a.cta:only-child) {
+  margin-top: 2.5rem;
+}
+
+/* ---- FAQ accordion (native <details>, no JavaScript) */
+
+.alos-article .faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.alos-article .faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.alos-article .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.alos-article .faq summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--alos-blue-light)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / 1.25rem no-repeat;
+  transition: transform 0.2s;
+}
+
+.alos-article .faq details:nth-child(4n + 2) summary::after {
+  background-color: var(--alos-green-light);
+}
+
+.alos-article .faq details:nth-child(4n + 3) summary::after {
+  background-color: var(--alos-brown);
+}
+
+.alos-article .faq details:nth-child(4n + 4) summary::after {
+  background-color: var(--alos-yellow);
+}
+
+.alos-article .faq details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.alos-article .faq summary:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
+.alos-article .faq details > :not(summary) {
+  margin-top: 0;
+  padding-bottom: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alos-article .faq summary::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "francisco-ribeiro": {
+  "name": "Francisco Ribeiro",
+  "avatar": "/portraits/francisco.webp",
+  "preview": "/portraits/speaker-1.webp"
+  },
+  "ricardo-ferreira": {
+    "name": "Ricardo Ferreira",
+    "avatar": "/portraits/ricardo.webp",
+    "preview": "/portraits/speaker-2.webp"
+  }
+}
