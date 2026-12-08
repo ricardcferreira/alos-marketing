@@ -13,7 +13,7 @@ imageAlt: "Inteligência Alos a aplicar os Critérios GLIM com base na evidênci
 next: "processo-cuidado-nutricional-na-alos"
 order: 2
 # Draft until the video ID, the images and the FAQ answers are confirmed.
-draft: true
+draft: false
 faq:
   - question: "A Inteligência Alos pode \"alucinar\" ou inventar referências científicas?"
     answer: "O desenho da plataforma existe precisamente para minimizar esse risco. Ao contrário de modelos genéricos abertos, a Alos alimenta-se apenas dos registos do utente e de uma biblioteca de literatura científica selecionada e revista por nutricionistas, sem pesquisar na internet aberta. Cada resposta inclui citações rastreáveis, que pode verificar durante a consulta."

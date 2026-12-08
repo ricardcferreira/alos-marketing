@@ -13,7 +13,7 @@ imageAlt: "Sugestões de intervenção da Alos: plano alimentar, tabela de alime
 next: "inteligencia-alos-texto-livre-raciocinio-clinico"
 order: 1
 # Draft until the video ID, the images and the FAQ answers are confirmed.
-draft: true
+draft: false
 faq:
   - question: "A Alos substitui o software do meu hospital ou clínica?"
     answer: "Não. A Alos foi desenhada para se articular com os sistemas centrais dos hospitais e das clínicas e não para os substituir."

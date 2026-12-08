@@ -18,7 +18,7 @@ download:
   gated: true
   studyName: "Tempo de Cuidar"
   gateTitle: "O que 109 nutricionistas revelam sobre o peso invisível do seu dia a dia"
-draft: true
+draft: false
 faq:
   - question: "Como foi realizado o estudo Tempo de Cuidar?"
     answer: "É um estudo quantitativo e transversal, feito através de um inquérito por questionário a 109 nutricionistas, membros efetivos da Ordem dos Nutricionistas, com prática clínica ativa em Portugal. Mapeou o ecossistema tecnológico atual, a carga administrativa e o seu impacto operacional e emocional."
