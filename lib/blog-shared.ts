@@ -4,8 +4,8 @@
 // import from client components: no filesystem access here. Anything that
 // reads content/ lives in lib/blog.ts.
 
-export const BLOG_HUB_PATH = "/blog";
-export const ARTICLES_BASE_PATH = "/blog/alosbooks";
+export const BLOG_HUB_PATH = "/biblioteca";
+export const ARTICLES_BASE_PATH = "/biblioteca/alosbooks";
 export const SITE_URL = "https://www.aloshealth.com";
 
 export const articleUrl = (slug: string) => `${ARTICLES_BASE_PATH}/${slug}`;
@@ -30,7 +30,7 @@ export const INTEREST_AREAS = [
   "Desporto",
 ] as const;
 
-export const CATEGORIES = ["Fluxo de Trabalho", "Explorar"] as const;
+export const CATEGORIES = ["Fluxo de Trabalho", "Explorar", "Investigação"] as const;
 
 export interface BlogAuthor {
   slug: string;
@@ -58,6 +58,19 @@ export interface BlogArticleMeta {
   imageFit: "cover" | "contain";
   /** Large image in the article header; falls back to `image`. */
   heroImage?: string;
+  /** Optional button under the author, e.g. the study PDF. */
+  download?: {
+    label: string;
+    href: string;
+    /** true: ask for name and email (saved to Notion and HubSpot) before showing the file. */
+    gated: boolean;
+    /** Name saved with the lead ("Estudo" in Notion); defaults to the article title. */
+    studyName: string;
+    /** Large text on the left of the form; defaults to the article description. */
+    gateTitle: string;
+  };
+  /** Share image (1200×627); falls back to heroImage, then image. */
+  ogImage?: string;
   next?: string;
   order: number;
   draft: boolean;
@@ -76,6 +89,7 @@ export interface FaqItem {
 export interface BlogArticle extends BlogArticleMeta {
   html: string;
   toc: TocItem[];
+  /** From the front matter "faq" list; shown full-width below the article. */
   faq: FaqItem[];
   nextArticle: BlogArticleMeta | null;
 }

@@ -58,3 +58,23 @@ Rules for HTML blocks: no blank lines inside a block, and Markdown is not read i
 | FAQ (also sent to Google as FAQ data) | `<div class="faq"><details><summary>Pergunta?</summary><p>Resposta.</p></details>…</div>` |
 
 Articles without section tags still get an Índice, built from their `##` headings.
+
+## FAQ and download button (front matter)
+
+The FAQ is shown full-width below the article (not in the Índice) and sent to Google as FAQ data. Write it in the front matter, not in the body:
+
+```yaml
+faq:
+  - question: "Pergunta?"
+    answer: "Resposta."
+  - question: "Outra pergunta?"
+    answer: ""          # empty while drafting: shown as "Resposta por definir" on staging, hidden in production
+```
+
+A button under the author (for example the study PDF):
+
+```yaml
+download:
+  label: "Download PDF"
+  href: "/estudos/tempo-de-cuidar.pdf"   # a file in /public (downloads directly) or an https:// link (opens in a new tab)
+```

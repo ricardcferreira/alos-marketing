@@ -1,4 +1,4 @@
-// components/blog/BlogHero.tsx
+// components/biblioteca/BlogHero.tsx
 
 import Image from "next/image";
 

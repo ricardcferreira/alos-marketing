@@ -1,4 +1,4 @@
-// app/blog/page.tsx — Biblioteca hub, www.aloshealth.com/blog
+// app/biblioteca/page.tsx — Biblioteca hub, www.aloshealth.com/biblioteca
 //
 // Statically generated at build time. Filtering and search run in the
 // browser (GuideBrowser); the Suspense fallback is the full, unfiltered grid,
@@ -38,10 +38,7 @@ export default function BlogHubPage() {
     <>
       <BlogHero />
 
-      <section id="guias" aria-labelledby="guias-title" className="mx-auto max-w-6xl scroll-mt-8 px-6 pt-16 md:pt-20">
-        <h2 id="guias-title" className="font-serif text-3xl tracking-tight text-primary-dark md:text-4xl">
-          Todos os guias
-        </h2>
+      <section id="guias" aria-labelledby="guias-title" className="mx-auto max-w-6xl scroll-mt-8 px-6 pt-12 md:pt-16">
         <Suspense fallback={<GuideGrid articles={articles} />}>
           <GuideBrowser articles={articles} />
         </Suspense>

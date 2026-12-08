@@ -1,7 +1,7 @@
-/* app/blog/article.css
+/* app/biblioteca/article.css
  *
  * Styles for article bodies rendered from Markdown (.alos-article), and for
- * the content blocks documented in content/blog/README.md. Plain CSS rather
+ * the content blocks documented in content/biblioteca/README.md. Plain CSS rather
  * than Tailwind classes, because Tailwind does not scan the Markdown files.
  * Colours come from the tokens in app/globals.css.
  */
@@ -124,7 +124,7 @@
 }
 
 .alos-article > .section-tag + h2 {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 /* A section that appears in the Índice but shows no pill (e.g. the FAQ,
@@ -153,7 +153,7 @@
 .alos-article .stat {
   border-radius: 1rem;
   padding: 1.5rem 1.75rem;
-  background: linear-gradient(135deg, var(--alos-green-light), #F9F6F3);
+  background: linear-gradient(135deg, var(--alos-yellow), #F9F6F3);
 }
 
 .alos-article .stat--blue {
@@ -171,7 +171,7 @@
 
 .alos-article .stat span {
   display: block;
-  margin-top: 0.75rem;
+  margin-top: 2rem;
   max-width: 22rem;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -211,16 +211,125 @@
   line-height: 1.5;
 }
 
-/* ---- Video */
+/* ---- Video
+ * <figure class="video [video--vertical]">
+ *   <div class="video-frame">
+ *     <iframe …></iframe>
+ *     <img class="video-cover" src="…" alt="">   (optional)
+ *   </div>
+ *   <figcaption>…</figcaption>
+ * </figure>
+ * One click plays: the cover lets clicks through to YouTube and hides once
+ * playback starts (components/blog/VideoFacades.tsx).
+ */
 
-.alos-article .video iframe,
-.alos-article .video video {
-  display: block;
+.alos-article .video-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 0;
+  overflow: hidden;
   border-radius: 1rem;
   background: var(--cream);
+}
+
+/* Vertical (4:5) video on its own: left-aligned, never taller than the screen. */
+.alos-article .video--vertical .video-frame {
+  aspect-ratio: 4 / 5;
+  width: min(100%, 420px, calc(80vh * 4 / 5));
+  margin-inline: 0;
+}
+
+.alos-article .video--vertical figcaption {
+  width: min(100%, 420px, calc(80vh * 4 / 5));
+  text-align: left;
+}
+
+.alos-article .video-frame iframe,
+.alos-article .video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.alos-article .video-frame .video-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.alos-article .video-frame:has(.video-cover)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--cream-light)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 24'%3E%3Cpath fill='%23212D37' d='M8 5v14l11-7z'/%3E%3C/svg%3E")
+    55% 50% / 1.5rem no-repeat;
+  box-shadow: 0 4px 16px rgb(33 45 55 / 0.2);
+  pointer-events: none;
+  transition: opacity 0.3s, scale 0.2s;
+}
+
+.alos-article .video-frame:hover::after {
+  scale: 1.08;
+}
+
+.alos-article .video-frame.is-playing .video-cover,
+.alos-article .video-frame.is-playing::after {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.alos-article > figure {
+  margin-top: 2rem;
+}
+
+.alos-article > figure + * {
+  margin-top: 2rem;
+}
+
+/* ---- Text beside a vertical video (wide screens); stacked on phones */
+
+.alos-article > .media-split {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.alos-article > .media-split + * {
+  margin-top: 2.5rem;
+}
+
+.alos-article .media-split > figure {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .alos-article > .media-split {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .alos-article .media-split .video--vertical .video-frame,
+  .alos-article .media-split .video--vertical figcaption {
+    width: 100%;
+  }
+
+  .alos-article .media-split .video--vertical figcaption {
+    text-align: center;
+  }
 }
 
 /* ---- Numbered steps */
@@ -278,6 +387,7 @@
   padding: 0;
   display: grid;
   gap: 2rem;
+  margin-top: 2.5rem;
 }
 
 .alos-article .features img {

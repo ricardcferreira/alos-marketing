@@ -7,8 +7,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import BlogToc from "@/components/blog/BlogToc";
+import FaqAccordion from "@/components/comunidade/FaqAccordion";
+import StudyDownload from "@/components/blog/StudyDownload";
+import { alosButton } from "@/components/ui/alos-button";
 import { getArticle, getArticleSlugs } from "@/lib/blog";
 import {
   BLOG_HUB_PATH,
@@ -17,7 +20,8 @@ import {
   formatDate,
   type BlogArticle,
 } from "@/lib/blog-shared";
-import "@/app/blog/article.css";
+import "@/app/biblioteca/article.css";
+import VideoFacades from "@/components/blog/VideoFacades";
 
 type Params = Promise<{ slug: string }>;
 
@@ -33,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!article) return {};
 
   const url = `${SITE_URL}${articleUrl(article.slug)}`;
-  const image = article.heroImage ?? article.image;
+  const image = article.ogImage ?? article.heroImage ?? article.image;
   return {
     title: `${article.title} | Biblioteca Alos`,
     description: article.description,
@@ -80,11 +84,12 @@ function structuredData(article: BlogArticle) {
       ],
     },
   ];
-  if (article.faq.length > 0) {
+  const answered = article.faq.filter((item) => item.answer !== "");
+  if (answered.length > 0) {
     data.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: article.faq.map((item) => ({
+      mainEntity: answered.map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -103,6 +108,17 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const heroImage = article.heroImage ?? article.image;
   const hasToc = article.toc.length > 0;
   const next = article.nextArticle;
+
+  // Unanswered questions show "Resposta por definir" locally and on staging,
+  // and are left out in production.
+  const showUnanswered = process.env.NODE_ENV !== "production" || process.env.BLOG_SHOW_DRAFTS === "true";
+  const faq = article.faq.filter((item) => showUnanswered || item.answer !== "");
+
+  // Próximo Artigo card colour follows the next article's category, as in the mockups.
+  const nextTone =
+    next?.category === "Fluxo de Trabalho"
+      ? { card: "bg-alos-blue-light", tag: "border-alos-blue text-alos-blue" }
+      : { card: "bg-alos-green-light", tag: "border-alos-green text-alos-green" };
 
   return (
     <article>
@@ -125,7 +141,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     Biblioteca
                   </Link>
                 </li>
-                <li className="text-primary-dark/70" aria-hidden="true">›</li>
+                <li aria-hidden="true">›</li>
                 <li>{article.category}</li>
               </ol>
             </nav>
@@ -147,6 +163,27 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </span>
               </div>
             </div>
+
+            {article.download?.gated && (
+              <StudyDownload
+                label={article.download.label}
+                href={article.download.href}
+                studyName={article.download.studyName}
+                gateTitle={article.download.gateTitle}
+              />
+            )}
+            {article.download && !article.download.gated && (
+              <a
+                href={article.download.href}
+                {...(article.download.href.startsWith("/")
+                  ? { download: "" }
+                  : { target: "_blank", rel: "noopener noreferrer" })}
+                className={`mt-8 ${alosButton({ variant: "green" })}`}
+              >
+                {article.download.label}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </a>
+            )}
           </div>
 
           {heroImage && (
@@ -156,8 +193,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 alt={article.imageAlt ?? ""}
                 fill
                 priority
-                sizes="(min-width: 1152px) 1104px, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1152px) 528px, (min-width: 768px) 45vw, 90vw"
+                className={article.imageFit === "contain" ? "object-contain p-4" : "object-cover"}
               />
             </div>
           )}
@@ -172,8 +209,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
       >
         {hasToc && (
           <aside className="lg:sticky lg:top-8 lg:self-start">
-            <details className="rounded-xl border border-border bg-cream p-4 lg:hidden">
-              <summary className="cursor-pointer font-medium text-primary-dark">Índice</summary>
+            <div className="rounded-xl border border-border p-4 lg:hidden">
+              <div className="font-medium text-primary-dark">Índice</div>
               <ol className="mt-4 space-y-2">
                 {article.toc.map((item) => (
                   <li key={item.id}>
@@ -183,7 +220,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   </li>
                 ))}
               </ol>
-            </details>
+            </div>
             <div className="hidden lg:block">
               <BlogToc items={article.toc} />
             </div>
@@ -191,7 +228,20 @@ export default async function ArticlePage({ params }: { params: Params }) {
         )}
 
         <div className="alos-article max-w-2xl" dangerouslySetInnerHTML={{ __html: article.html }} />
+        <VideoFacades />
       </div>
+
+      {/* Perguntas Frequentes: full width, below the article */}
+      {faq.length > 0 && (
+        <section aria-labelledby="faq-title" className="mx-auto max-w-6xl px-6 py-12 md:py-20">
+          <h2 id="faq-title" className="font-serif text-3xl tracking-tight text-primary-dark md:text-4xl">
+            Perguntas Frequentes
+          </h2>
+          <div className="mt-8">
+            <FaqAccordion items={faq} />
+          </div>
+        </section>
+      )}
 
       {/* Próximo Artigo */}
       {next && (
@@ -201,10 +251,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </h2>
           <Link
             href={articleUrl(next.slug)}
-            className="group mt-8 flex items-end justify-between gap-6 rounded-2xl bg-alos-green-light p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark md:p-8"
+            className={`group mt-8 flex items-end justify-between gap-6 rounded-2xl bg-linear-to-r ${nextTone.card} p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark md:p-8`}
           >
             <div>
-              <span className="inline-block rounded-lg border border-alos-green px-3 py-1 text-sm font-medium text-alos-green">
+              <span className={`inline-block font-medium rounded-lg border px-3 py-1 text-sm ${nextTone.tag}`}>
                 {next.category}
               </span>
               <span className="mt-6 block max-w-xl font-serif text-2xl leading-tight tracking-tight text-primary-dark md:text-3xl">
@@ -213,9 +263,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
             </div>
             <span
               aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-cream-light text-primary-dark"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary-dark"
             >
-              <ChevronRight className="size-7 ml-0.5" />
+              <ChevronRight className="size-7.5 ml-0.5" />
             </span>
           </Link>
         </section>

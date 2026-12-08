@@ -1,58 +1,65 @@
-"use client";
+// components/home-page/ResearchSection.tsx
+//
+// Homepage block: the Tempo de Cuidar headline and figures, then the latest
+// Biblioteca articles. Server component: it reads the articles at build
+// time, so app/page.tsx must stay a server component (no "use client").
+// New articles appear here automatically; drafts never do in production.
 
 import Link from "next/link";
+import { getAllArticles } from "@/lib/blog";
+import { BLOG_HUB_PATH, articleUrl } from "@/lib/blog-shared";
+
+const STUDY_URL = articleUrl("estudo-tempo-de-cuidar");
+const LATEST_COUNT = 3;
+
+const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+/** "2026-11-25" → "Nov 2026", the format the homepage already used. */
+function monthYear(iso: string): string {
+  const [year, month] = iso.split("-");
+  return `${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+const stats = [
+  {
+    value: "57,8%",
+    boldText: "Reportam",
+    text: "que o registo em texto livre bloqueia a análise sistemática de dados",
+  },
+  {
+    value: "51,0%",
+    boldText: "Afirmam que os sistemas hospitalares",
+    text: 'são "superficiais no detalhe clínico"',
+  },
+  {
+    value: "41,3%",
+    boldText: "Indicam o tratamento de dados",
+    text: "como a etapa que mais tempo consome",
+  },
+];
 
 export default function StudySection() {
-  const stats = [
-    {
-      id: 1,
-      value: "57,8%",
-      boldText: "Reportam",
-      text: "que o registo em texto livre bloqueia a análise sistemática de dados",
-    },
-    {
-      id: 2,
-      value: "51,0%",
-      boldText: 'Afirmam que os sistemas hospitalares',
-      text: 'são "superficiais no detalhe clínico"',
-    },
-    {
-      id: 3,
-      value: "41,3%",
-      boldText: "Indicam o tratamento de dados",
-      text: "como a etapa que mais tempo consome",
-    },
-  ];
-
-  const articles = [
-    {
-      id: 1,
-      category: "Inquérito",
-      date: "Out 2026",
-      title: "Tempo de Cuidar",
-      description: "A ausência de uma infraestrutura digital construída especificamente para o nutricionista clínico. O estudo mapeia as ferramentas digitais usadas no dia a dia, o tempo dedicado a tarefas administrativas e a forma como os profissionais avaliam o seu impacto na prática clínica, na aplicação do Processo de Cuidado Nutricional e na perceção de valor profissional.",
-      href: "/resources/research/tempo-de-cuidar",
-    },
-  ];
+  const latest = getAllArticles().slice(0, LATEST_COUNT);
 
   return (
-    <section className="w-full max-w-6xl mx-auto flex flex-col gap-6 md:gap-10 px-4 md:px-4 lg:px-0">
-      
+    <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 md:gap-10 lg:px-0">
       {/* 1. Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start gap-6 md:gap-16 mb-2">
-        {/* Left Title */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-primary-dark tracking-tight leading-tight md:leading-[1.1]">
-          <span className="italic">109 nutricionistas</span> contaram<br className="hidden md:block" /> a sua realidade e como veem<br className="hidden md:block" /> o futuro da profissão
+      <div className="mb-2 flex flex-col items-start justify-between gap-6 md:flex-row md:gap-16">
+        <h2 className="font-serif text-3xl leading-tight tracking-tight text-primary-dark md:text-4xl md:leading-[1.1] lg:text-5xl">
+          <span className="italic">109 nutricionistas</span> contaram
+          <br className="hidden md:block" /> a sua realidade e como veem
+          <br className="hidden md:block" /> o futuro da profissão
         </h2>
-        
-        {/* Description*/}
-        <div className="w-full md:w-2/5 flex flex-col items-start gap-6">
-          <p className="text-sm md:text-base text-primary-dark/80 leading-relaxed">
-            Profissionais de diferentes contextos clínicos: Centros Hospitalares, Unidades Locais de Saúde, Clínicas de Saúde, Instituições Particulares de Solidariedade Social, entre outros, todos membros efetivos da Ordem dos Nutricionistas.
+
+        <div className="flex w-full flex-col items-start gap-6 md:w-2/5">
+          <p className="text-sm leading-relaxed text-primary-dark/80 md:text-base">
+            Profissionais de diferentes contextos clínicos: Centros Hospitalares, Unidades Locais de Saúde,
+            Clínicas de Saúde, Instituições Particulares de Solidariedade Social, entre outros, todos membros
+            efetivos da Ordem dos Nutricionistas.
           </p>
-          <Link 
-            href="/resources/research/tempo-de-cuidar" 
-            className="inline-flex items-center justify-center bg-alos-yellow text-alos-brown hover:bg-alos-brown border-alos-brown border hover:text-white transition-colors font-medium rounded-xl px-6 py-2.5 text-xs sm:text-sm"
+          <Link
+            href={STUDY_URL}
+            className="inline-flex items-center justify-center rounded-xl border border-alos-brown bg-alos-yellow px-6 py-2.5 text-xs font-medium text-alos-brown transition-colors hover:bg-alos-brown hover:text-white sm:text-sm"
           >
             Ler o estudo
           </Link>
@@ -60,58 +67,60 @@ export default function StudySection() {
       </div>
 
       {/* 2. Statistics */}
-      <div className="w-full bg-alos-brown rounded-[2rem] p-6 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+      <div className="grid w-full grid-cols-1 gap-8 rounded-[2rem] bg-alos-brown p-6 md:grid-cols-3 md:gap-12 md:p-12">
         {stats.map((stat) => (
-          <div key={stat.id} className="flex flex-col text-cream">
-            <span className="text-5xl md:text-7xl tracking-tight">{stat.value}</span>
-            <p className="text-sm md:text-base leading-snug text-cream">
+          <div key={stat.value} className="flex flex-col text-cream">
+            <span className="text-5xl tracking-tight md:text-7xl">{stat.value}</span>
+            <p className="text-sm leading-snug text-cream md:text-base">
               <span className="font-bold text-cream">{stat.boldText}</span> {stat.text}
             </p>
           </div>
         ))}
       </div>
 
-      {/* 3. CARTÃO DE ARTIGOS (Creme) */}
-      <div className="w-full bg-cream rounded-[2rem] p-6 md:p-12 flex flex-col">
-        <p className="text-lg md:text-xl text-primary-dark font-semibold">Últimos artigos</p>
-        
-        <div className="flex flex-col hover:opacity-70">
-          {articles.map((article, index) => (
-            <Link 
-              key={article.id}
-              href={article.href}
-              className={`group flex flex-col md:flex-row gap-4 md:gap-12 py-6 md:py-8 ${
-                index !== 0 ? "border-b border-primary-dark/20" : "border-b border-primary-dark/20"
-              }`}
+      {/* 3. Últimos artigos — from the Biblioteca */}
+      {latest.length > 0 && (
+        <div className="flex w-full flex-col rounded-[2rem] bg-cream p-6 md:p-12">
+          <h3 className="font-sans text-lg font-semibold tracking-normal text-primary-dark md:text-xl">
+            Últimos artigos
+          </h3>
+
+          <ul>
+            {latest.map((article) => (
+              <li key={article.slug} className="border-b border-primary-dark/20">
+                <Link
+                  href={articleUrl(article.slug)}
+                  className="group flex flex-col gap-4 py-6 transition-opacity hover:opacity-70 md:flex-row md:gap-12 md:py-8"
+                >
+                  <span className="flex w-full flex-col gap-1 md:w-1/4">
+                    <span className="text-sm font-bold text-primary-dark">{article.category}</span>
+                    <time dateTime={article.date} className="text-xs tracking-tight text-primary-dark/70">
+                      {monthYear(article.date)}
+                    </time>
+                  </span>
+                  <span className="flex w-full flex-col gap-2 md:w-3/4">
+                    <span className="text-sm font-semibold text-primary-dark md:text-[0.95rem]">
+                      {article.title}
+                    </span>
+                    <span className="text-sm leading-relaxed text-primary-dark md:text-[0.95rem]">
+                      {article.description}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 md:mt-8">
+            <Link
+              href={BLOG_HUB_PATH}
+              className="text-sm font-semibold text-primary-dark underline underline-offset-4 transition-colors hover:text-primary-dark/70 md:text-[0.95rem]"
             >
-              <div className="w-full md:w-1/4 flex flex-col gap-1">
-                <span className="font-bold text-primary-dark text-sm">{article.category}</span>
-                <span className="text-primary-dark/70 tracking-tight text-xs">{article.date}</span>
-              </div>
-              
-              <div className="w-full md:w-3/4 flex flex-col -space-y-4 mt-4 sm:mt-0">
-                <p className="text-sm md:text-[0.95rem] text-primary-dark font-semibold">
-                  {article.title}
-                </p>
-                <p className="text-sm md:text-[0.95rem] text-primary-dark">
-                  {article.description}
-                </p>
-              </div>
+              Ver mais
             </Link>
-          ))}
+          </div>
         </div>
-
-        {/* Link Footer do Cartão */}
-        <div className="mt-6 md:mt-8">
-          <Link 
-            href="/resources/research" 
-            className="text-sm md:text-[0.95rem] text-primary-dark font-semibold underline underline-offset-4 hover:text-primary-dark/70 transition-colors"
-          >
-            Ver mais
-          </Link>
-        </div>
-      </div>
-
+      )}
     </section>
   );
 }

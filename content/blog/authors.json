@@ -8,5 +8,9 @@
     "name": "Ricardo Ferreira",
     "avatar": "/portraits/ricardo.webp",
     "preview": "/portraits/speaker-2.webp"
+  },
+  "alos-health": {
+    "name": "Equipa Alos",
+    "avatar": "/logos/alos-logo.svg"
   }
 }

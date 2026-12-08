@@ -1,7 +1,7 @@
-// app/blog/layout.tsx
+// app/biblioteca/layout.tsx
 //
-// Shared frame for the Biblioteca: hub (/blog) and articles
-// (/blog/alosbooks/[slug]). Reuses the site footer.
+// Shared frame for the Biblioteca: hub (/biblioteca) and articles
+// (/biblioteca/alosbooks/[slug]). Reuses the site footer.
 
 import BlogHeader from "@/components/blog/BlogHeader";
 import Footer from "@/components/home-page/Foot";

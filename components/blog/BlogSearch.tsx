@@ -3,14 +3,13 @@
 // components/blog/BlogSearch.tsx
 //
 // One search field for the whole Biblioteca. The URL (?q=) is the single
-// source of truth: on /blog each keystroke updates the URL in place with
+// source of truth: on /biblioteca each keystroke updates the URL in place with
 // history.replaceState (no server round trip; useSearchParams picks it up),
 // and the guide grid filters itself. On article pages, pressing Enter goes
-// to /blog?q=….
+// to /biblioteca?q=….
 
 import { type ComponentProps } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
 import { BLOG_HUB_PATH } from "@/lib/blog-shared";
 
 const PLACEHOLDER = "Pesquisar guias, artigos ou etapas do PCN…";

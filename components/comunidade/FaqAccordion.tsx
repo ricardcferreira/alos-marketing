@@ -29,7 +29,7 @@ export default function FaqAccordion({ items }: { items: FaqEntry[] }) {
               <ChevronDown className="size-4" strokeWidth={2.5} />
             </span>
           </summary>
-          <div className="pb-6 pr-12 text-base leading-relaxed text-primary-dark">
+          <div className="pb-6 pr-12 text-base leading-relaxed text-primary-dark/70">
             {item.answer || <em className="text-primary-dark/60">Resposta por definir.</em>}
           </div>
         </details>

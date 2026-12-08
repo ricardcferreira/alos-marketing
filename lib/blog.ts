@@ -44,6 +44,7 @@ const authors = authorsData as Record<string, Omit<BlogAuthor, "slug">>;
 interface ParsedArticle {
   meta: BlogArticleMeta;
   content: string;
+  faq: FaqItem[];
 }
 
 function fail(file: string, message: string): never {
@@ -95,6 +96,40 @@ function readingTime(content: string, override: unknown): string {
   return `${minutes} min de leitura`;
 }
 
+/** download: { label: "Download PDF", href: "/estudos/…pdf" or "https://…" } */
+function parseDownload(
+  value: unknown,
+  file: string,
+  title: string,
+  description: string
+): BlogArticleMeta["download"] {
+  if (value === undefined || value === null) return undefined;
+  const v = value as Record<string, unknown>;
+  const href = optionalString(v.href);
+  if (!href || !(href.startsWith("/") || href.startsWith("https://"))) {
+    fail(file, `"download.href" must be a path in /public (starting with "/") or an https:// link.`);
+  }
+  return {
+    label: optionalString(v.label) ?? "Download PDF",
+    href,
+    gated: v.gated === true,
+    studyName: optionalString(v.studyName) ?? title,
+    gateTitle: optionalString(v.gateTitle) ?? description,
+  };
+}
+
+/** faq: a list of { question, answer }. An empty answer is allowed while drafting. */
+function parseFaq(value: unknown, file: string): FaqItem[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) fail(file, `"faq" must be a list of { question, answer }.`);
+  return value.map((entry, i) => {
+    const e = (entry ?? {}) as Record<string, unknown>;
+    const question = optionalString(e.question);
+    if (!question) fail(file, `"faq" item ${i + 1} needs a "question".`);
+    return { question, answer: typeof e.answer === "string" ? e.answer.trim() : "" };
+  });
+}
+
 function parseArticle(file: string): ParsedArticle {
   const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
   const { data, content } = matter(raw);
@@ -124,6 +159,7 @@ function parseArticle(file: string): ParsedArticle {
 
   return {
     content,
+    faq: parseFaq(data.faq, file),
     meta: {
       slug,
       title: requireString(data, "title", file),
@@ -140,6 +176,8 @@ function parseArticle(file: string): ParsedArticle {
       imageAlt: optionalString(data.imageAlt),
       imageFit: data.imageFit === "contain" ? "contain" : "cover",
       heroImage: optionalString(data.heroImage),
+      download: parseDownload(data.download, file, String(data.title ?? ""), String(data.description ?? "")),
+      ogImage: optionalString(data.ogImage),
       next: optionalString(data.next),
       order: typeof data.order === "number" ? data.order : 0,
       draft: data.draft === true,
@@ -270,10 +308,13 @@ export const getArticle = cache(async (slug: string): Promise<BlogArticle | unde
   const file = `${slug}.md`;
   if (!fs.existsSync(path.join(ARTICLES_DIR, file))) return undefined;
 
-  const { meta, content } = parseArticle(file);
+  const { meta, content, faq: frontMatterFaq } = parseArticle(file);
   if (meta.draft && !SHOW_DRAFTS) return undefined;
 
-  const { html, toc, faq } = await renderBody(content);
+  const { html, toc, faq: bodyFaq } = await renderBody(content);
+  // The front-matter list is the current format; a <div class="faq"> in the
+  // body still works for older articles.
+  const faq = frontMatterFaq.length > 0 ? frontMatterFaq : bodyFaq;
   const others = getAllArticles().filter((a) => a.slug !== slug);
   const nextArticle = others.find((a) => a.slug === meta.next) ?? others[0] ?? null;
 

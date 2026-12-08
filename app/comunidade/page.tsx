@@ -109,7 +109,7 @@ export default function ComunidadePage() {
             title="Biblioteca Alos"
             text="Aprenda a tirar partido da plataforma em minutos. Vídeos curtos e guias práticos sobre cada etapa do Processo de Cuidado Nutricional."
             cta="Explorar guias"
-            href="/blog"
+            href="/biblioteca"
           />
           <FeatureCard
             image="/landscape/livestreams.webp"
