@@ -36,6 +36,14 @@ faq:
 
 Notas em texto livre, cálculos manuais e plataformas desconectadas transformam o dia a dia do nutricionista em trabalho administrativo silencioso e pouco reconhecido.
 
+<figure class="video video--vertical">
+  <div class="video-frame">
+    <iframe src="https://www.youtube.com/embed/6_JJAoPTTLo" title="A realidade de 109 nutricionistas" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <img class="video-cover" src="/blog/alosbooks/estudo-tempo-de-cuidar/alos_quizz.webp" alt="">
+  </div>
+  <figcaption>A realidade de 109 nutricionistas</figcaption>
+</figure>
+
 Os softwares centrais asseguram o essencial para a instituição, como o agendamento e a faturação, mas deixam o raciocínio nutricional entregue a remendos de papel, folhas de Excel e calculadoras avulsas. Pior: a dependência do texto livre cria uma ilusão de documentação, impedindo a medição de resultados.
 
 <div class="stat-grid">
@@ -44,7 +52,7 @@ Os softwares centrais asseguram o essencial para a instituição, como o agendam
 
 <p class="source-note">Tempo de Cuidar (n = 109 nutricionistas)</p>
 
-No mesmo estudo, 57,8% referem que o registo em texto livre bloqueia a análise sistemática dos dados — e, com ela, a prova de outcomes clínicos junto da administração.
+No mesmo estudo, 57,8% referem que o registo em texto livre bloqueia a análise sistemática dos dados e, com ela, a prova de outcomes clínicos junto da administração.
 
 <p class="section-tag">O que a classe exige da tecnologia</p>
 
