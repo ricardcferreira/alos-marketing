@@ -23,6 +23,8 @@ export interface LiveSession {
   endIso: string;
   speaker: SessionSpeaker | null;
   image?: string;
+    /** 16:9 cover for the featured card in the hero (title and photo designed into the image). */
+  cover?: string;
   tone: "blue" | "green";
   lumaUrl: string;
   youtubeUrl?: string;

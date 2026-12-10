@@ -50,7 +50,7 @@ export default function GuideCard({ article }: { article: BlogArticleMeta }) {
       </div>
 
       <div className="flex justify-end pt-3">
-        <span className={alosButton({ variant: "brown", size: "xs" })}>Ler artigo completo</span>
+        <span className={alosButton({ variant: "brown", size: "sm" })}>Ler artigo</span>
       </div>
     </Link>
   );

@@ -117,6 +117,10 @@ function parseSession(file: string): LiveSession {
   if (sessionImage) image = checkPublicFile(sessionImage, file, `"image"`);
   else if (speakerEntry?.preview) image = checkPublicFile(speakerEntry.preview, file, `"preview" of "${speakerSlug}"`);
   else image = speakerEntry?.avatar;
+  // 16:9 cover for the featured card in the hero (optional). Without it the
+  // hero falls back to the drawn thumbnail.
+  const coverSrc = optionalString(data.cover);
+  const cover = coverSrc ? checkPublicFile(coverSrc, file, `"cover"`) : undefined;
 
   if (data.tone !== undefined && data.tone !== "blue" && data.tone !== "green") {
     fail(file, `"tone" must be "blue" or "green".`);
@@ -137,6 +141,7 @@ function parseSession(file: string): LiveSession {
     endIso: new Date(startMs + duration * 60_000).toISOString(),
     speaker,
     image,
+    cover,
     tone: data.tone === "green" ? "green" : "blue",
     lumaUrl,
     youtubeUrl,

@@ -2,12 +2,14 @@
 
 // components/livestreams/FeaturedSession.tsx
 //
-// The next upcoming session, highlighted in the hero (mockup: large
-// thumbnail, coloured bar with date and time pills and a round arrow).
-// Picks the session by the current time in the browser, so it moves on to
-// the following session as soon as one ends. With nothing scheduled it shows
-// a short notice instead.
+// The next upcoming session, highlighted in the hero: a 16:9 cover on top
+// (designed image with the title built in), then a coloured bar with date
+// and time pills and a round arrow. Without a cover it falls back to the
+// drawn thumbnail. Picks the session by the current time in the browser, so
+// it moves on to the following session as soon as one ends. With nothing
+// scheduled it shows a short notice instead.
 
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import SessionThumbnail from "@/components/livestreams/SessionThumbnail";
 import {
@@ -40,7 +42,7 @@ export default function FeaturedSession({
 
   if (!next) {
     return (
-      <div className="flex aspect-[16/9] flex-col items-center justify-center rounded-2xl border border-border bg-cream-light px-6 text-center">
+      <div className="flex aspect-video flex-col items-center justify-center rounded-2xl border border-border bg-cream-light px-6 text-center">
         <span className="font-serif text-2xl text-primary-dark md:text-3xl">Próxima sessão em breve</span>
         {fallbackHref && (
           <a
@@ -66,21 +68,27 @@ export default function FeaturedSession({
       className="group block overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"
     >
       <span className="sr-only">Próxima sessão (registo no Luma, abre numa nova janela): </span>
+
       <SessionThumbnail session={next} size="lg" />
-      <div className={`flex items-center gap-2 px-4 py-3 ${tone.bar}`}>
+
+      <div className={`flex items-center justify-between gap-2 px-4 py-3 ${tone.bar}`}>
+         <span
+          aria-hidden="true"
+          className={`w-auto flex px-3 py-2 items-center justify-center rounded-full text-white ${tone.arrow}`}
+        >
+          Registe-se no próximo evento
+        </span>
+        <div className="flex gap-2">
         <time dateTime={next.startIso} className={pill}>
           {formatSessionDate(next.startIso)}
         </time>
         <span className={pill}>{formatSessionTime(next.startIso)}</span>
+        </div>
         {next.draft && (
-          <span className="rounded-full bg-alos-yellow border-alos-brown border px-3 py-1 text-sm font-semibold text-alos-brown">Rascunho</span>
+          <span className="rounded-full border border-alos-brown bg-alos-yellow px-3 py-1 text-sm font-semibold text-alos-brown">
+            Rascunho
+          </span>
         )}
-        <span
-          aria-hidden="true"
-          className={`ml-auto flex size-9 items-center justify-center rounded-full text-white ${tone.arrow}`}
-        >
-          <ChevronRight className="size-5" />
-        </span>
       </div>
     </a>
   );

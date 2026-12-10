@@ -112,7 +112,7 @@ export default function ComunidadePage() {
             href="/biblioteca"
           />
           <FeatureCard
-            image="/landscape/livestreams.webp"
+            image="/landscape/lives.webp"
             title="Sessões ao vivo"
             text="Junte-se às nossas sessões mensais para ver casos práticos na plataforma, conhecer novidades e trocar ideias com colegas."
             cta="Reservar lugar"
