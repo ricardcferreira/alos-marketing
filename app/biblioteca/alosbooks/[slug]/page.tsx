@@ -2,15 +2,17 @@
 //
 // Statically generated for every article in content/blog/alosbooks/.
 // Unknown slugs (and drafts in production) return 404.
+// Articles with "video" in their front matter show the video in the hero.
 
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, Play } from "lucide-react";
 import BlogToc from "@/components/blog/BlogToc";
 import FaqAccordion from "@/components/comunidade/FaqAccordion";
 import StudyDownload from "@/components/blog/StudyDownload";
+import VideoFacades from "@/components/blog/VideoFacades";
 import { alosButton } from "@/components/ui/alos-button";
 import { getArticle, getArticleSlugs } from "@/lib/blog";
 import {
@@ -21,7 +23,6 @@ import {
   type BlogArticle,
 } from "@/lib/blog-shared";
 import "@/app/biblioteca/article.css";
-import VideoFacades from "@/components/blog/VideoFacades";
 
 type Params = Promise<{ slug: string }>;
 
@@ -84,6 +85,19 @@ function structuredData(article: BlogArticle) {
       ],
     },
   ];
+  if (article.video) {
+    data.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: article.title,
+      description: article.description,
+      inLanguage: "pt-PT",
+      uploadDate: article.video.uploadDate ?? article.date,
+      ...(article.video.duration ? { duration: article.video.duration } : {}),
+      ...(image ? { thumbnailUrl: [`${SITE_URL}${image}`] } : {}),
+      embedUrl: `https://www.youtube-nocookie.com/embed/${article.video.youtubeId}`,
+    });
+  }
   const answered = article.faq.filter((item) => item.answer !== "");
   if (answered.length > 0) {
     data.push({
@@ -119,6 +133,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
     next?.category === "Fluxo de Trabalho"
       ? { card: "bg-alos-blue-light", tag: "border-alos-blue text-alos-blue" }
       : { card: "bg-alos-green-light", tag: "border-alos-green text-alos-green" };
+
+  // Cover and play button fade out once VideoFacades marks the frame as playing.
+  const hideWhenPlaying = "transition-opacity duration-300 [.is-playing_&]:invisible [.is-playing_&]:opacity-0";
 
   return (
     <article>
@@ -186,17 +203,50 @@ export default async function ArticlePage({ params }: { params: Params }) {
             )}
           </div>
 
-          {heroImage && (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white">
-              <Image
-                src={heroImage}
-                alt={article.imageAlt ?? ""}
-                fill
-                priority
-                sizes="(min-width: 1152px) 528px, (min-width: 768px) 45vw, 90vw"
-                className={article.imageFit === "contain" ? "object-contain p-4" : "object-cover"}
+          {article.video ? (
+            // Video guide: one click plays in place. The cover lets clicks
+            // through to the player (pointer-events-none).
+              <div className="video-frame relative overflow-hidden rounded-2xl bg-cream" style={{ aspectRatio: article.video.aspectRatio ?? "16 / 9" }}
+            >
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${article.video.youtubeId}?rel=0&playsinline=1`}
+                title={article.title}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 size-full border-0"
               />
+              {heroImage && (
+                <>
+                  <Image
+                    src={heroImage}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(min-width: 1152px) 528px, (min-width: 768px) 45vw, 90vw"
+                    className={`pointer-events-none object-cover ${hideWhenPlaying}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream-light shadow-lg ${hideWhenPlaying}`}
+                  >
+                    <Play className="ml-0.5 size-4 fill-primary-dark text-primary-dark" />
+                  </span>
+                </>
+              )}
             </div>
+          ) : (
+            heroImage && (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white">
+                <Image
+                  src={heroImage}
+                  alt={article.imageAlt ?? ""}
+                  fill
+                  priority
+                  sizes="(min-width: 1152px) 528px, (min-width: 768px) 45vw, 90vw"
+                  className={article.imageFit === "contain" ? "object-contain p-4" : "object-cover"}
+                />
+              </div>
+            )
           )}
         </div>
       </header>
@@ -228,8 +278,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
         )}
 
         <div className="alos-article max-w-2xl" dangerouslySetInnerHTML={{ __html: article.html }} />
-        <VideoFacades />
       </div>
+
+      {/* Listens for clicks on any video (hero or body) and hides its cover. */}
+      <VideoFacades />
 
       {/* Perguntas Frequentes: full width, below the article */}
       {faq.length > 0 && (

@@ -24,6 +24,7 @@ import {
   INTEREST_AREAS,
   PCN_STAGES,
   normalize,
+  type BlogVideo,
   type BlogArticle,
   type BlogArticleMeta,
   type BlogAuthor,
@@ -118,6 +119,41 @@ function parseDownload(
   };
 }
 
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const ISO_DURATION = /^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/;
+
+/** Accepts a bare ID or any youtube.com / youtu.be link, returns the ID. */
+function youtubeIdFrom(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (YOUTUBE_ID.test(trimmed)) return trimmed;
+  const match = /(?:youtu\.be\/|embed\/|shorts\/|[?&]v=)([A-Za-z0-9_-]{11})/.exec(trimmed);
+  return match?.[1];
+}
+
+function parseVideo(value: unknown, file: string): BlogVideo | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "object") fail(file, `"video" must be a block with "youtubeId".`);
+  const v = value as Record<string, unknown>;
+
+  const youtubeId = typeof v.youtubeId === "string" ? youtubeIdFrom(v.youtubeId) : undefined;
+  if (!youtubeId) fail(file, `"video.youtubeId" must be a YouTube ID or link.`);
+
+  const duration = optionalString(v.duration);
+  if (duration && !ISO_DURATION.test(duration)) fail(file, `"video.duration" must look like "PT2M10S".`);
+
+  const aspectRatio = optionalString(v.aspectRatio);
+  if (aspectRatio && !/^\d+\s*\/\s*\d+$/.test(aspectRatio)) {
+    fail(file, `"video.aspectRatio" must look like "1920/1252".`);
+  }
+
+  return {
+    youtubeId,
+    duration,
+    uploadDate: toIsoDate(v.uploadDate, file, "video.uploadDate"),
+    aspectRatio,
+  };
+}
+
 /** faq: a list of { question, answer }. An empty answer is allowed while drafting. */
 function parseFaq(value: unknown, file: string): FaqItem[] {
   if (value === undefined || value === null) return [];
@@ -177,6 +213,7 @@ function parseArticle(file: string): ParsedArticle {
       imageFit: data.imageFit === "contain" ? "contain" : "cover",
       heroImage: optionalString(data.heroImage),
       download: parseDownload(data.download, file, String(data.title ?? ""), String(data.description ?? "")),
+      video: parseVideo(data.video, file),
       ogImage: optionalString(data.ogImage),
       next: optionalString(data.next),
       order: typeof data.order === "number" ? data.order : 0,

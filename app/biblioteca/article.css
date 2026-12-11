@@ -93,6 +93,21 @@
   color: rgb(33 45 55 / 0.7);
 }
 
+.alos-article figcaption a {
+  color: var(--alos-brown);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.alos-article figcaption a:hover {
+  text-decoration: none;
+}
+
+/* Captions under screenshots sit on the left, aligned with the text. */
+.alos-article figure:has(> img) figcaption {
+  text-align: left;
+}
+
 .alos-article .source-note-link {
   margin-top: 0.75rem;
   text-align: center;
@@ -209,6 +224,18 @@
   max-width: 15rem;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+/* ---- Screenshots: a thin border and a soft shadow so white UI
+ * screenshots stand out from the cream page. Video covers are excluded. */
+
+.alos-article p > img,
+.alos-article figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.5px solid rgb(33 45 55 / 0.15);
+  border-radius: 0.5rem;
 }
 
 /* ---- Video

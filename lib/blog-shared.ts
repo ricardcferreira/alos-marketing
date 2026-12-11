@@ -69,6 +69,7 @@ export interface BlogArticleMeta {
     /** Large text on the left of the form; defaults to the article description. */
     gateTitle: string;
   };
+  video?: BlogVideo;
   /** Share image (1200×627); falls back to heroImage, then image. */
   ogImage?: string;
   next?: string;
@@ -86,11 +87,24 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface BlogVideo {
+  /** 11-character YouTube ID, e.g. "f6P_vffnPPM". */
+  youtubeId: string;
+  /** ISO 8601 duration, e.g. "PT2M10S". Optional, used for Google. */
+  duration?: string;
+  /** YYYY-MM-DD. Defaults to the article date. */
+  uploadDate?: string;
+  /** Width/height of the video, e.g. "1920/1252". Defaults to 16/9. */
+  aspectRatio?: string;
+}
+
 export interface BlogArticle extends BlogArticleMeta {
   html: string;
   toc: TocItem[];
   /** From the front matter "faq" list; shown full-width below the article. */
   faq: FaqItem[];
+  /** A video shown in the hero in place of the image (video guides). */
+  video?: BlogVideo;
   nextArticle: BlogArticleMeta | null;
 }
 
