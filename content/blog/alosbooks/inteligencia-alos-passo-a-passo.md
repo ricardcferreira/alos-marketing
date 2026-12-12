@@ -42,13 +42,17 @@ A segunda função está no **Explorar**. Ao contrário de uma IA genérica, a I
 
 **Critérios GLIM.** O Dr. Francisco pede que os critérios GLIM sejam aplicados com base nas avaliações já registadas. Em segundos, a Alos responde a cada critério e mostra em que dados e em que referências se baseou. O nutricionista revê, ajusta se necessário e guarda.
 
-![Critérios GLIM preenchidos pela Inteligência Alos, com as fontes de cada critério](/blog/alosbooks/inteligencia-alos-passo-a-passo/03_glim.webp)
+<figure>
+<img src="/blog/alosbooks/inteligencia-alos-passo-a-passo/03_glim.webp" alt="Critérios GLIM preenchidos pela Inteligência Alos, com as fontes de cada critério">
+<figcaption><a href="https://www.youtube.com/watch?v=iXbEGAfTYMk&t=50s" target="_blank" rel="noopener noreferrer">Ver no vídeo (0:50)</a></figcaption>
+</figure>
+
 
 **Diagnóstico PES.** A partir dos registos e do Catálogo Português de Nutrição, a Alos propõe a declaração PES. O nutricionista escolhe e valida, e os dados ficam guardados na ferramenta de diagnóstico, como se o tivesse escrito à mão.
 
 <figure>
 <img src="/blog/alosbooks/inteligencia-alos-passo-a-passo/04_diagnostico_pes.webp" alt="Enunciado PES proposto pela Inteligência Alos e guardado na ferramenta de diagnóstico">
-<figcaption><a href="https://www.youtube.com/watch?v=iXbEGAfTYMk&t=50s" target="_blank" rel="noopener noreferrer">Ver no vídeo (0:50)</a></figcaption>
+<figcaption><a href="https://www.youtube.com/watch?v=iXbEGAfTYMk&t=60s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:00)</a></figcaption>
 </figure>
 
 ## Configurar o painel de monitorização
@@ -57,11 +61,11 @@ Por fim, o Dr. Francisco pede um painel de monitorização adequado ao diagnóst
 
 <figure>
 <img src="/blog/alosbooks/inteligencia-alos-passo-a-passo/05_monitorizacao.webp" alt="Painel de monitorização criado pela Inteligência Alos com os indicadores a acompanhar">
-<figcaption><a href="https://www.youtube.com/watch?v=iXbEGAfTYMk&t=60s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:00)</a></figcaption>
+<figcaption><a href="https://www.youtube.com/watch?v=iXbEGAfTYMk&t=75s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:15)</a></figcaption>
 </figure>
-
-## A decisão continua a ser sua
 
 Com três ou quatro prompts, o nutricionista percorre o Processo de Cuidado Nutricional do utente. A Inteligência Alos trata do trabalho repetitivo; cada critério, cada diagnóstico e cada indicador é revisto e validado pelo nutricionista antes de ficar guardado.
 
-Se tem uma conta piloto, abra-a, escolha um dos utentes fictícios pré-carregados e experimente os mesmos pedidos em **Explorar**.
+## Veja a Alos em ação
+
+Se tem uma conta piloto, abra-a, escolha um dos utentes fictícios pré-carregados e experimente os mesmos prompts em **Explorar**.

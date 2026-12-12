@@ -30,7 +30,7 @@ export const INTEREST_AREAS = [
   "Desporto",
 ] as const;
 
-export const CATEGORIES = ["Fluxo de Trabalho", "Explorar", "Investigação"] as const;
+export const CATEGORIES = ["Fluxo de Trabalho", "Explorar", "Diretório", "Investigação"] as const;
 
 export interface BlogAuthor {
   slug: string;
