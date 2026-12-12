@@ -6,6 +6,6 @@ start: "2027-02-05T20:00"
 speaker: "francisco-ribeiro"
 tone: "green"
 lumaUrl: "https://luma.com/SUBSTITUIR"
-cover: "/livestreams/livestream-banner.webp"
+cover: "/livestreams/livestream_banner.webp"
 draft: false
 ---

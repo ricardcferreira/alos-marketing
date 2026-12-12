@@ -9,8 +9,6 @@
 // it moves on to the following session as soon as one ends. With nothing
 // scheduled it shows a short notice instead.
 
-import Image from "next/image";
-import { ChevronRight } from "lucide-react";
 import SessionThumbnail from "@/components/livestreams/SessionThumbnail";
 import {
   formatSessionDate,
@@ -67,28 +65,29 @@ export default function FeaturedSession({
       rel="noopener noreferrer"
       className="group block overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"
     >
-      <span className="sr-only">Próxima sessão (registo no Luma, abre numa nova janela): </span>
+      <span className="sr-only">Registe-se na próxima sessão (Luma, abre numa nova janela): </span>
 
       <SessionThumbnail session={next} size="lg" />
 
-      <div className={`flex items-center justify-between gap-2 px-4 py-3 ${tone.bar}`}>
-         <span
+            <div className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 ${tone.bar}`}>
+        <span
           aria-hidden="true"
-          className={`w-auto flex px-3 py-2 items-center justify-center rounded-full text-white ${tone.arrow}`}
+          className={`flex items-center justify-center whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-white ${tone.arrow}`}
         >
-          Registe-se no próximo evento
+          <span className="sm:hidden">Registar</span>
+          <span className="hidden sm:inline">Registe-se no próximo evento</span>
         </span>
-        <div className="flex gap-2">
-        <time dateTime={next.startIso} className={pill}>
-          {formatSessionDate(next.startIso)}
-        </time>
-        <span className={pill}>{formatSessionTime(next.startIso)}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <time dateTime={next.startIso} className={pill}>
+            {formatSessionDate(next.startIso)}
+          </time>
+          <span className={pill}>{formatSessionTime(next.startIso)}</span>
+          {next.draft && (
+            <span className="rounded-full border border-alos-brown bg-alos-yellow px-3 py-1 text-sm font-semibold text-alos-brown">
+              Rascunho
+            </span>
+          )}
         </div>
-        {next.draft && (
-          <span className="rounded-full border border-alos-brown bg-alos-yellow px-3 py-1 text-sm font-semibold text-alos-brown">
-            Rascunho
-          </span>
-        )}
       </div>
     </a>
   );

@@ -1,10 +1,10 @@
 ---
-title: "Caso clínico passo a passo: estruture a sua primeira consulta"
+title: "De volta à origem: estruture a sua primeira consulta"
 description: "Acompanhe o Francisco num caso clínico fictício, da avaliação da composição corporal ao diagnóstico PES e à monitorização, e veja como cada registo alimenta a etapa seguinte."
 category: "Fluxo de Trabalho"
 pcnStages: ["Avaliação", "Diagnóstico", "Intervenção", "Monitorização"]
 author: "francisco-ribeiro"
-date: "2026-09-24"
+date: "2026-08-24"
 image: "/blog/alosbooks/caso-clinico-passo-a-passo/01_banner.webp"
 imageAlt: "Francisco Ribeiro ao computador, com o título Caso clínico passo a passo"
 heroImage: "/blog/alosbooks/caso-clinico-passo-a-passo/02_banner.webp"
@@ -49,7 +49,7 @@ A Alos calcula automaticamente a variação de peso e o IMC. Ao guardar, cria ex
 <figcaption><a href="https://www.youtube.com/watch?v=f6P_vffnPPM&t=30s" target="_blank" rel="noopener noreferrer">Ver no vídeo (0:30)</a></figcaption>
 </figure>
 
-## Rastreio com o MNA-SF
+## Rastreio nutricional com o MNA-SF
 
 Com os dados que já recolheu, o rastreio fica quase feito. No MNA-SF, os parâmetros conhecidos são pré-preenchidos automaticamente, e o nutricionista só completa o que falta.
 
@@ -60,7 +60,7 @@ Em segundos, sabe se o Sebastião continua em risco nutricional, e nenhum utente
 <figcaption><a href="https://www.youtube.com/watch?v=f6P_vffnPPM&t=60s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:00)</a></figcaption>
 </figure>
 
-## Diagnóstico PES
+## Diagnóstico nutricional PES
 
 Em vez de percorrer a lista completa do Catálogo Português de Nutrição, a Alos sugere as expressões identificadas na avaliação do estado nutricional. O nutricionista só tem de escolher e validar.
 
@@ -73,7 +73,7 @@ Neste caso: **desnutrição moderada**, relacionada com **sarcopenia**, evidenci
 <figcaption><a href="https://www.youtube.com/watch?v=f6P_vffnPPM&t=75s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:15)</a></figcaption>
 </figure>
 
-## Monitorização
+## Monitorização e reavaliação
 
 O gráfico criado na consulta anterior já inclui a avaliação de hoje, sem trabalho extra. Neste caso, o Francisco cruza dois parâmetros da composição corporal, mas também é possível cruzar variáveis de ferramentas diferentes, como a ingestão de fibra e a evolução dos triglicéridos.
 
@@ -82,6 +82,6 @@ O gráfico criado na consulta anterior já inclui a avaliação de hoje, sem tra
 <figcaption><a href="https://www.youtube.com/watch?v=f6P_vffnPPM&t=95s" target="_blank" rel="noopener noreferrer">Ver no vídeo (1:35)</a></figcaption>
 </figure>
 
-## Experimente com o mesmo caso
+## Aplique na prática
 
 Se tem uma conta piloto, abra-a, escolha um dos 10 utentes fictícios pré-carregados e percorra o Processo de Cuidado Nutricional ao seu ritmo.

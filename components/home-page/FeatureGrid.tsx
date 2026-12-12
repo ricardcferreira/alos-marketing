@@ -6,7 +6,7 @@ import Image from "next/image";
 const bentoContent = {
   compliance: {
     title: "Conformidade na área de saúde em Portugal",
-    description: "Garantimos sempre que os seus dados são tratados segundo o Regulamento Geral de Proteção de Dados (RGPD), protegendo a sua privacidade e a dos seus doentes.",
+    description: "Garantimos sempre que os seus dados são tratados segundo o Regulamento Geral de Proteção de Dados (RGPD), protegendo a sua privacidade e a dos seus utentes.",
     bgSrc: "/square/doctor-five.webp",
     blockframeSrc: "/low-fidelity/conformidade.svg",
   },
@@ -18,7 +18,7 @@ const bentoContent = {
   },
   bigData: {
     title: "A diferença entre fazer o trabalho e conseguir prová-lo",
-    description: "O diretório de dados da Alos permite isolar perfis demográficos e clínicos, cruzar protocolos terapêuticos (como o impacto da ingestão de um SNO na manutenção da massa muscular), e comparar resultados entre grupos em segundos. Os dados estruturados tornam-se reportáveis e demonstráveis, perante o doente, ou perante quem gere a sua unidade.",
+    description: "O diretório de dados da Alos permite isolar perfis demográficos e clínicos, cruzar protocolos terapêuticos (como o impacto da ingestão de um SNO na manutenção da massa muscular), e comparar resultados entre grupos em segundos. Os dados estruturados tornam-se reportáveis e demonstráveis, perante o utente, ou perante quem gere a sua unidade.",
     bgSrc: "/dreamy-texture/texture-five.webp",
     blockframeSrc: "/low-fidelity/diretorio.svg",
   }

@@ -13,7 +13,7 @@ export default function ClinicalSpecialtiesTabs() {
       tabName: "Internamento",
       title: "Não perca informação nas alas do internamento",
       description:
-        "De acordo com o perfil do doente, a Alos propõe a ferramenta de rastreio adequada e responde às perguntas com o que já foi registado. Valide cada resposta e veja a pontuação.",
+        "De acordo com o perfil do utente, a Alos propõe a ferramenta de rastreio adequada e responde às perguntas com o que já foi registado. Valide cada resposta e veja a pontuação.",
       bgSrc: "/dreamy-texture/texture-three.webp",
       blockframeSrc: "/low-fidelity/internamento.svg",
       activeColor: "bg-alos-blue-light text-alos-blue border border-alos-blue",
@@ -43,7 +43,7 @@ export default function ClinicalSpecialtiesTabs() {
       tabName: "Nefrologia",
       title: "Facilite a matemática na doença renal",
       description:
-        "A presença de edema distorce o peso real. A Alos permite aplicar instantaneamente o peso corrigido do doente para efetuar os cálculos nutricionais com o máximo rigor clínico.",
+        "A presença de edema distorce o peso real. A Alos permite aplicar instantaneamente o peso corrigido do utente para efetuar os cálculos nutricionais com o máximo rigor clínico.",
       bgSrc: "/dreamy-texture/texture-five.webp",
       blockframeSrc: "/low-fidelity/nefrologia.svg",
       activeColor: "bg-alos-blue-light text-alos-blue border border-alos-blue",
@@ -51,7 +51,7 @@ export default function ClinicalSpecialtiesTabs() {
     {
       id: 4,
       tabName: "Oncologia",
-      title: "Vá mais longe na avaliação do doente oncológico",
+      title: "Vá mais longe na avaliação do utente oncológico",
       description:
         "Reúna na mesma interface o rastreio SARC-F, a força de preensão da mão, o perímetro geminal e a bioimpedância, para construir a frase PES em segundos: centralizamos todas as métricas para o diagnóstico da sarcopenia (consenso europeu EWGSOP2).",
       bgSrc: "/dreamy-texture/texture-two.webp",
@@ -63,7 +63,7 @@ export default function ClinicalSpecialtiesTabs() {
       tabName: "Síndrome Metabólica",
       title: "Visualize o impacto da sua intervenção",
       description:
-        "Acompanhe lado a lado a ingestão diária de fibra dietética e a análise do perfil lipídico, e compreenda a evolução do estado nutricional do doente ao longo do tempo.",
+        "Acompanhe lado a lado a ingestão diária de fibra dietética e a análise do perfil lipídico, e compreenda a evolução do estado nutricional do utente ao longo do tempo.",
       bgSrc: "/dreamy-texture/texture-one.webp",
       blockframeSrc: "/low-fidelity/metabolica.svg",
       activeColor: "bg-alos-blue-light text-alos-blue border border-alos-blue",

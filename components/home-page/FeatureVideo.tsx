@@ -27,7 +27,7 @@ export default function HeroVideoSection() {
             O ciclo completo do cuidado nutricional, num só lugar
         </h2>
         <p className="text-xs md:text-sm md:leading-[1.4] text-primary-dark mb-6 max-w-[80%] sm:max-w-[60%] md:max-w-[70%] mx-auto">
-          A Alos centraliza o histórico nutricional do doente e apoia cada passo do Processo de Cuidado Nutricional, do rastreio à monitorização, para que os registos se moldem ao seu fluxo de trabalho.
+          A Alos centraliza o histórico nutricional do utente e apoia cada passo do Processo de Cuidado Nutricional, do rastreio à monitorização, para que os registos se moldem ao seu fluxo de trabalho.
         </p>
         
         <CalButton 

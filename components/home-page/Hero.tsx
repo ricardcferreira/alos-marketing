@@ -28,7 +28,7 @@ export default function HeroSection() {
         </h1>
         
         <span className="text-sm md:text-lg text-white leading-[1.4] md:leading-[1.3] mb-4 max-w-[70%] md:max-w-sm lg:max-w-lg">
-          O seu raciocínio clínico, sem repetir registos, centralizado no Processo de Cuidado Nutricional. Menos trabalho administrativo, mais tempo com o doente.
+          O seu raciocínio clínico, sem repetir registos, centralizado no Processo de Cuidado Nutricional. Menos trabalho administrativo, mais tempo com o utente.
         </span>
 
         <CalButton 

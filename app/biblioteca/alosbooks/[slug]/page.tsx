@@ -163,7 +163,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
               </ol>
             </nav>
 
-            <h1 className="mt-6 font-serif text-4xl leading-tight tracking-tight text-primary-dark md:text-5xl">
+            <h1 className="mt-6 max-w-[20ch] text-balance font-serif text-4xl leading-tight tracking-tight text-primary-dark md:text-5xl">
               {article.title}
             </h1>
 

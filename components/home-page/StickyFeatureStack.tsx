@@ -18,7 +18,7 @@ export default function StickyFeatureStack() {
     {
       id: 0,
       tag: "Rastreio Nutricional",
-      title: "Identifique todos os doentes em risco",
+      title: "Identifique todos os utentes em risco",
       description:
         "Mais do que cumprir uma exigência nos cuidados hospitalares/continuados (Despacho n.º 9984/2023), a Alos torna o rastreio imediato em qualquer contexto: sugere e pré-preenche ferramentas validadas com os dados já registados, sinalizando risco em segundos.",
       bgColor: "bg-alos-yellow", 
@@ -76,7 +76,7 @@ export default function StickyFeatureStack() {
       tag: "Monitorização e Avaliação de Resultados",
       title: "Acompanhe a evolução do estado nutricional",
       description:
-        "A Alos permite cruzar mais de 100 parâmetros clínicos no mesmo painel visual para que compreenda melhor o estado nutricional atual do doente e as suas variações.",
+        "A Alos permite cruzar mais de 100 parâmetros clínicos no mesmo painel visual para que compreenda melhor o estado nutricional atual do utente e as suas variações.",
       bgColor: "bg-alos-brown", 
       tagBorderColor: "border-white", 
       tagTextColor: "text-white", 
